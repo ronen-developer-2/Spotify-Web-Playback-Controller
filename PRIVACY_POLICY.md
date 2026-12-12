@@ -1,6 +1,6 @@
 # Privacy Policy — Spotify-Web Playback Controller
 
-**Last Updated**: October 2026
+**Last Updated**: December 2026
 
 Spotify-Web Playback Controller ("we", "our", or "the Extension") is committed to protecting your privacy. This Privacy Policy explains our data collection and handling practices in compliance with the **Google Chrome Web Store User Data Policy**.
 
@@ -23,7 +23,26 @@ We adhere to strict privacy standards:
 
 ---
 
-## 3. Diagnostic & Error Telemetry (Optional & Anonymized)
+## 3. Anonymous Usage Statistics (Opt-Out)
+
+To understand which features and controls are most useful and prioritize improvements, the Extension collects **aggregated, anonymous usage statistics**:
+
+### What Is Collected:
+- **Aggregated Feature Counters**: Counts of UI button clicks and global keyboard shortcuts used (e.g., play/pause, next/previous, playback speed, sleep timer, lyrics, compact mode). Individual click timestamps are not recorded.
+- **Anonymous Settings Snapshot**: Extension version, OS platform (e.g., `Windows`, `macOS`, `Linux`), UI language, theme preference, compact mode, playback speed, and shortcut profile.
+- **Anonymous Random Install ID**: A randomly generated UUID stored locally in `chrome.storage.local` used solely to count unique active users. It is never linked to any personal identity or Spotify account.
+
+### What Is NEVER Collected:
+- Track titles, artists, playlists, listening history, or Spotify account details.
+- Names, email addresses, IP addresses, or browsing history.
+
+### How It Works & Opt-Out:
+- **Daily Batch Dispatch**: Aggregated counts are stored locally and sent once every 24 hours via `chrome.alarms`, after which the local counters are cleared.
+- **Full User Control**: You can disable Anonymous Usage Statistics at any time from the **Dashboard** (`dashboard.html`) under **Privacy & Anonymous Diagnostics**. Turning it off immediately clears any queued counters and stops all usage-statistics network requests.
+
+---
+
+## 4. Diagnostic & Error Telemetry (Optional & Anonymized)
 
 To ensure extension stability and proactively identify bugs across browser updates, the Extension includes an optional diagnostic reporting mechanism:
 
@@ -43,25 +62,25 @@ To ensure extension stability and proactively identify bugs across browser updat
 
 ---
 
-## 4. Permissions Explanation
+## 5. Permissions Explanation
 
 | Permission | Type | Purpose |
 | :--- | :--- | :--- |
 | `https://open.spotify.com/*` | Host Permission | Required to interact with the Spotify Web Player tab to control playback and sync player state. |
 | `scripting` | API Permission | Injects media controls and MutationObserver into the Spotify Web Player tab. |
-| `storage` | API Permission | Saves user preferences (theme, shortcut profile, playback speed) and local focus analytics locally. |
-| `alarms` | API Permission | Triggers background Sleep Timer auto-pause and the weekly telemetry batch schedule. |
-| `https://script.google.com/*` | Optional Host | Optional; requested only if the user explicitly enables anonymous diagnostic error reporting in Dashboard settings. |
+| `storage` | API Permission | Saves user preferences (theme, shortcut profile, playback speed), local focus analytics, and queued anonymous usage counters locally. |
+| `alarms` | API Permission | Triggers background Sleep Timer auto-pause, daily anonymous usage statistics batching, and weekly diagnostic reporting. |
+| `https://script.google.com/*` | Optional Host | Optional; requested only if the user explicitly enables anonymous diagnostic error reporting or submits translation feedback. |
 
 ---
 
-## 5. Uninstallation Feedback Survey
+## 6. Uninstallation Feedback Survey
 
 Upon removing the Extension, Chrome opens an optional feedback survey page (`https://lumie.click/extensions/uninstall_spotify_extension`) to help us understand why you uninstalled and how we can improve the experience. Participating in this survey is completely voluntary. No personal data or user identifiers are transmitted automatically upon uninstallation.
 
 ---
 
-## 6. Contact & Inquiries
+## 7. Contact & Inquiries
 
 For questions, feedback, or data privacy inquiries:
 - **Developer Email**: `ronen.developer.2@gmail.com`
